@@ -103,16 +103,16 @@ Todos los datos de la aplicación son inventados y no incluyen datos personales 
 | PRV-001 | Tempest | Japón | 912345678 |
 | PRV-002 | El Androide | Chile | 987654321 |
 | PRV-003 | Dimite Pedro Sanchez | España | 951781874 |
-| PRV-003 | George Kirk | Estados Unidos | 6709812067 |
+| PRV-004 | Asociación George Kirk | Estados Unidos | 670981206 |
 
 **Productos**
 
 | Código | Nombre | Tipo | Detalle | Precio base | Precio final |
 |---|---|---|---|---|---|
 | MG-0001 | Atelier Of Witch Hat | Manga | 16 tomos, español | $11.000 | $176.000 |
-| MG-0002 | Mushoku Tensei Jobless Reincarnation | Manga | 26 tomos, inglés | $12.000 | $374400 |
-| FG-0001 | Roxy Migurdia 1/7| Figura | 25 cm, edición limitada | $45.000 | $62.640 |
-| FG-0001 | Dante Son of Sparda 1/3 | Figura | 45 cm, edición limitada | $72.000 | $85.500 |
+| MG-0002 | Mushoku Tensei Jobless Reincarnation | Manga | 26 tomos, inglés | $12.000 | $374.400 |
+| FG-0001 | Roxy Migurdia 1/7| Figura | 25 cm, edición limitada | $45.000 | $63.000 |
+| FG-0002 | Dante Son of Sparda 1/3 | Figura | 45 cm, edición limitada | $72.000 | $102.600 |
 
 
 ---
@@ -123,7 +123,7 @@ Todos los datos de la aplicación son inventados y no incluyen datos personales 
 
 - JDK 21
 - Maven 
-- MySQL (Mediante Xampp
+- MySQL (Mediante Xampp)
 
 **Pasos**
 
