@@ -7,6 +7,10 @@
     <groupId>cl.duoc</groupId>
     <artifactId>Devil_May_Cry</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>SQL</module>
+    </modules>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -30,7 +34,7 @@
             </plugin>
             <plugin>
                 <groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version>
-                <configuration><mainClass>duoc.aplicacion.Launcher</mainClass></configuration>
+                <configuration><mainClass>cl.duoc.aplicacion.Launcher</mainClass></configuration>
             </plugin>
         </plugins>
     </build>

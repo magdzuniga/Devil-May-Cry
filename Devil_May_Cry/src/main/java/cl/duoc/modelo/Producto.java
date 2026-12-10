@@ -16,8 +16,11 @@ public abstract class Producto implements Etiquetable {
     // 'Proveedor' (objeto): guarda la relación completa para acceder directo a su nombre o país sin re-consultar la BD.
     private Proveedor proveedor;
 
+    // Bandera para bloquear la edición del código una vez que el producto fue registrado
+    private boolean registrado = false;
+
     public Producto(String codigo, String nombre, String editorialOFabricante,
-                    double precioBase, EstadoProducto estado, Proveedor proveedor) throws RegistroException {
+                    double precioBase, Proveedor proveedor) throws RegistroException {
         setCodigo(codigo);
         setNombre(nombre);
         setEditorialOFabricante(editorialOFabricante);
@@ -33,6 +36,15 @@ public abstract class Producto implements Etiquetable {
     // metodo auxiliar para mostrar "Manga" o "Figura".
     public abstract String getTipo();
 
+    // Métodos de control para fijar el código tras registrar
+    public boolean isRegistrado() {
+        return registrado;
+    }
+
+    public void marcarComoRegistrado() {
+        this.registrado = true;
+    }
+
     // Getters y Setters
 
     public String getCodigo() {
@@ -40,6 +52,10 @@ public abstract class Producto implements Etiquetable {
     }
 
     public void setCodigo(String codigo) throws RegistroException {
+        // Regla C5: no permitir modificar el código una vez registrado el producto.
+        if (this.registrado) {
+            throw new RegistroException("El código del producto no se puede modificar una vez registrado.");
+        }
         // Valida que no sea nulo ni espacios en blanco antes de guardar.
         if (codigo == null || codigo.trim().isEmpty()) {
             throw new RegistroException("El código del producto no puede estar vacío.");
