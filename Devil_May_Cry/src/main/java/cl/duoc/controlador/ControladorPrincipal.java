@@ -127,13 +127,32 @@ public class ControladorPrincipal {
                 if (empty || p == null) {
                     setStyle("");
                 } else {
-                    switch (p.getEstado()) {
-                        case SOLICITADO -> setStyle("-fx-background-color: #FFF8DC;");   // Amarillo suave
-                        case EN_TRANSITO -> setStyle("-fx-background-color: #E0F2FE;"); // Celeste suave
-                        case EN_TIENDA -> setStyle("-fx-background-color: #DCFCE7;");   // Verde pastel
-                        case VENDIDO -> setStyle("-fx-background-color: #F3F4F6;");     // Gris tenue
+                    String colorFondo = switch (p.getEstado()) {
+                        case SOLICITADO -> "#FFF8DC";   // Amarillo suave
+                        case EN_TRANSITO -> "#E0F2FE"; // Celeste suave
+                        case EN_TIENDA -> "#DCFCE7";   // Verde pastel
+                        case VENDIDO -> "#F3F4F6";     // Gris tenue
+                    };
+
+                    if (isSelected()) {
+                        // Mantiene el color pastel de su estado, fuerza texto negro/oscuro y marca un borde rojo
+                        setStyle("-fx-background-color: " + colorFondo + ";" +
+                                "-fx-text-background-color: #111827;" +
+                                "-fx-font-weight: bold;" +
+                                "-fx-border-color: #DC2626;" +
+                                "-fx-border-width: 1.5;");
+                    } else {
+                        setStyle("-fx-background-color: " + colorFondo + ";" +
+                                "-fx-text-background-color: #18181B;");
                     }
                 }
+            }
+
+            // Vuelve a pintar la fila al instante cuando haces clic o cambias la selección
+            @Override
+            public void updateSelected(boolean selected) {
+                super.updateSelected(selected);
+                updateItem(getItem(), isEmpty());
             }
         });
     }
