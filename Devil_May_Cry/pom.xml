@@ -7,10 +7,8 @@
     <groupId>cl.duoc</groupId>
     <artifactId>Devil_May_Cry</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
-    <modules>
-        <module>SQL</module>
-    </modules>
+    <packaging>jar</packaging>
+
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
